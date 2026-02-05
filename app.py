@@ -26,10 +26,6 @@ interpreter.allocate_tensors()
 input_details = interpreter.get_input_details()
 output_details = interpreter.get_output_details()
 
-print("✅ TFLite loaded")
-print("Input shape :", input_details[0]["shape"])
-print("Output shape:", output_details[0]["shape"])
-
 # ===============================
 # LOAD CLASS LABELS
 # ===============================
@@ -106,8 +102,6 @@ async def predict_upload(file: UploadFile = File(...)):
             }
 
         disease_name = class_names[top_idx]["name"]
-
-        # YouTube API dipanggil
         videos = youtubevd(disease_name)
 
         return {
